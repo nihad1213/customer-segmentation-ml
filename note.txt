@@ -1,0 +1,5 @@
+Növ: Klasterləşmə (unsupervised)
+Dataset: Online Retail (UCI) — https://archive.ics.uci.edu/dataset/352/online+retail
+İzah: İngiltərədəki onlayn mağazanın satış əməliyyatlarından istifadə edərək müştəriləri davranışlarına görə qruplara bölmək.
+Əsas işlər: data təmizləmə, RFM analizi (Recency, Frequency, Monetary), K-Means (Elbow və Silhouette üsulları ilə klaster sayının seçilməsi), DBSCAN, hər seqment üçün marketinq təklifi.
+Metrika: Silhouette Score və seqmentlərin şərhi
