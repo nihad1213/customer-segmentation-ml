@@ -16,3 +16,4 @@ def test_remove_duplicates():
     assert len(result) == 2
     assert result.duplicated().sum() == 0
     assert len(df) == 3
+
