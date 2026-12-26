@@ -1,4 +1,13 @@
 import pandas as pd
+from src.config import PROCESSED_DATA_PATH
+
+
+def save_cleaned_data(df: pd.DataFrame) -> None:
+    PROCESSED_DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+    df.to_csv(PROCESSED_DATA_PATH, index=False)
+
+    print(f"Cleaned dataset saved to: {PROCESSED_DATA_PATH}")
 
 def clean_data(df: pd.DataFrame) -> pd.DataFrame:
     df = remove_duplicates(df)
