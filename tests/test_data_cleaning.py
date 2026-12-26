@@ -31,3 +31,18 @@ def test_handle_missing_values():
     assert result["Description"].isnull().sum() == 1
     assert len(result) == 2
     assert len(df) == 3
+
+
+def test_convert_data_types():
+
+    df = pd.DataFrame({
+        "InvoiceDate": ["2010-12-01 08:26:00", "2010-12-01 08:28:00"],
+        "CustomerID": [17850.0, 13047.0]
+    })
+
+    result = dc.convert_data_types(df)
+
+    assert pd.api.types.is_datetime64_any_dtype(result["InvoiceDate"])
+    assert str(result["CustomerID"].dtype) == "Int64"
+
+    assert len(df) == len(result)
