@@ -46,3 +46,28 @@ def test_convert_data_types():
     assert str(result["CustomerID"].dtype) == "Int64"
 
     assert len(df) == len(result)
+
+def test_get_cancelled_invoices():
+
+    df = pd.DataFrame({
+        "InvoiceNo": ["536365", "C536379", "536366", "C536380"],
+        "Quantity": [2, -1, 3, -2]
+    })
+
+    result = dc.get_cancelled_invoices(df)
+
+    assert len(result) == 2
+    assert all(result["InvoiceNo"].str.startswith("C"))
+
+def test_remove_cancelled_invoices():
+
+    df = pd.DataFrame({
+        "InvoiceNo": ["536365", "C536379", "536366", "C536380"],
+        "Quantity": [2, -1, 3, -2]
+    })
+
+    result = dc.remove_cancelled_invoices(df)
+
+    assert len(result) == 2
+    assert not result["InvoiceNo"].str.startswith("C").any()
+    assert len(df) == 4
