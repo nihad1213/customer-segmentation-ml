@@ -1,7 +1,7 @@
 import pandas as pd
 
 import src.data_cleaning as dc
-
+from src.data_cleaning import save_cleaned_data
 
 def test_remove_duplicates():
 
@@ -146,3 +146,25 @@ def test_clean_data():
 
     assert len(df) == 6
     assert "TotalPrice" not in df.columns
+
+def test_save_cleaned_data(monkeypatch, tmp_path):
+    output_path = tmp_path / "processed" / "cleaned.csv"
+
+    monkeypatch.setattr(
+        "src.data_cleaning.PROCESSED_DATA_PATH",
+        output_path
+    )
+
+    df = pd.DataFrame({
+        "InvoiceNo": ["536365", "536366"],
+        "CustomerID": [17850, 13047],
+        "TotalPrice": [20.0, 45.0]
+    })
+
+    save_cleaned_data(df)
+
+    assert output_path.exists()
+
+    saved_df = pd.read_csv(output_path)
+
+    pd.testing.assert_frame_equal(saved_df, df)
