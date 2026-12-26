@@ -13,3 +13,10 @@ def convert_data_types(df: pd.DataFrame) -> pd.DataFrame:
     df["CustomerID"] = df["CustomerID"].astype("Int64")
 
     return df
+
+def get_cancelled_invoices(df: pd.DataFrame) -> pd.DataFrame:
+    return df[df["InvoiceNo"].astype(str).str.startswith("C")].copy()
+
+
+def remove_cancelled_invoices(df: pd.DataFrame) -> pd.DataFrame:
+    return df[~df["InvoiceNo"].astype(str).str.startswith("C")].copy()
