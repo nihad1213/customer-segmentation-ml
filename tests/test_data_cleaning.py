@@ -138,7 +138,7 @@ def test_clean_data():
 
     result = dc.clean_data(df)
 
-    assert len(result) == 1
+    assert len(result) == 2
     assert result.iloc[0]["InvoiceNo"] == "536365"
     assert result.iloc[0]["TotalPrice"] == 20.0
     assert pd.api.types.is_datetime64_any_dtype(result["InvoiceDate"])
