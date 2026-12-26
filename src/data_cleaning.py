@@ -1,5 +1,15 @@
 import pandas as pd
 
+def clean_data(df: pd.DataFrame) -> pd.DataFrame:
+    df = remove_duplicates(df)
+    df = handle_missing_values(df)
+    df = convert_data_types(df)
+    df = remove_cancelled_invoices(df)
+    df = remove_invalid_transactions(df)
+    df = calculate_total_price(df)
+
+    return df
+
 def remove_duplicates(df: pd.DataFrame) -> pd.DataFrame:
     return df.drop_duplicates().copy()
 
