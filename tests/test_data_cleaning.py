@@ -87,3 +87,16 @@ def test_remove_invalid_transactions():
     assert (result["UnitPrice"] > 0).all()
     assert len(df) == 4
 
+def test_calculate_total_price():
+
+    df = pd.DataFrame({
+        "Quantity": [2, 3, 5],
+        "UnitPrice": [10.0, 15.0, 20.0]
+    })
+
+    result = dc.calculate_total_price(df)
+
+    assert "TotalPrice" in result.columns
+    assert result["TotalPrice"].tolist() == [20.0, 45.0, 100.0]
+
+    assert "TotalPrice" not in df.columns
