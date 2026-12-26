@@ -5,3 +5,11 @@ def remove_duplicates(df: pd.DataFrame) -> pd.DataFrame:
 
 def handle_missing_values(df: pd.DataFrame) -> pd.DataFrame:
     return df.dropna(subset=["CustomerID"]).copy()
+
+def convert_data_types(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.copy()
+
+    df["InvoiceDate"] = pd.to_datetime(df["InvoiceDate"])
+    df["CustomerID"] = df["CustomerID"].astype("Int64")
+
+    return df
