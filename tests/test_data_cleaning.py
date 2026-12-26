@@ -71,3 +71,18 @@ def test_remove_cancelled_invoices():
     assert len(result) == 2
     assert not result["InvoiceNo"].str.startswith("C").any()
     assert len(df) == 4
+
+def test_remove_invalid_transactions():
+
+    df = pd.DataFrame({
+        "InvoiceNo": ["536365", "536366", "536367", "536368"],
+        "Quantity": [2, -1, 3, 0],
+        "UnitPrice": [10.0, 15.0, 0.0, 20.0]
+    })
+
+    result = dc.remove_invalid_transactions(df)
+
+    assert len(result) == 1
+    assert (result["Quantity"] > 0).all()
+    assert (result["UnitPrice"] > 0).all()
+    assert len(df) == 4
