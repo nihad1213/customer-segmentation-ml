@@ -86,3 +86,4 @@ def test_remove_invalid_transactions():
     assert (result["Quantity"] > 0).all()
     assert (result["UnitPrice"] > 0).all()
     assert len(df) == 4
+
