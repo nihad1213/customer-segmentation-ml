@@ -100,3 +100,49 @@ def test_calculate_total_price():
     assert result["TotalPrice"].tolist() == [20.0, 45.0, 100.0]
 
     assert "TotalPrice" not in df.columns
+
+
+def test_clean_data():
+
+    df = pd.DataFrame({
+        "InvoiceNo": [
+            "536365",
+            "536365",
+            "C536379",
+            "536366",
+            "536367",
+            "536368"
+        ],
+        "StockCode": ["A", "A", "B", "C", "D", "E"],
+        "Description": [
+            "Product A",
+            "Product A",
+            "Product B",
+            "Product C",
+            "Product D",
+            "Product E"
+        ],
+        "Quantity": [2, 2, -1, 3, 0, 5],
+        "InvoiceDate": [
+            "2010-12-01 08:26:00",
+            "2010-12-01 08:26:00",
+            "2010-12-01 08:30:00",
+            "2010-12-01 08:35:00",
+            "2010-12-01 08:40:00",
+            "2010-12-01 08:45:00"
+        ],
+        "UnitPrice": [10.0, 10.0, 15.0, 15.0, 20.0, 0.0],
+        "CustomerID": [17850.0, 17850.0, 17850.0, 13047.0, 13047.0, 13047.0],
+        "Country": ["United Kingdom"] * 6
+    })
+
+    result = dc.clean_data(df)
+
+    assert len(result) == 1
+    assert result.iloc[0]["InvoiceNo"] == "536365"
+    assert result.iloc[0]["TotalPrice"] == 20.0
+    assert pd.api.types.is_datetime64_any_dtype(result["InvoiceDate"])
+    assert str(result["CustomerID"].dtype) == "Int64"
+
+    assert len(df) == 6
+    assert "TotalPrice" not in df.columns
