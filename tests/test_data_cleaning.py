@@ -156,7 +156,7 @@ def test_save_cleaned_data(monkeypatch, tmp_path):
     )
 
     df = pd.DataFrame({
-        "InvoiceNo": ["536365", "536366"],
+        "InvoiceNo": pd.Series(["536365", "536366"], dtype="string"),
         "CustomerID": [17850, 13047],
         "TotalPrice": [20.0, 45.0]
     })
@@ -165,6 +165,9 @@ def test_save_cleaned_data(monkeypatch, tmp_path):
 
     assert output_path.exists()
 
-    saved_df = pd.read_csv(output_path)
+    saved_df = pd.read_csv(
+        output_path,
+        dtype={"InvoiceNo": "string"}
+    )
 
     pd.testing.assert_frame_equal(saved_df, df)
