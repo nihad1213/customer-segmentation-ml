@@ -20,3 +20,6 @@ def get_cancelled_invoices(df: pd.DataFrame) -> pd.DataFrame:
 
 def remove_cancelled_invoices(df: pd.DataFrame) -> pd.DataFrame:
     return df[~df["InvoiceNo"].astype(str).str.startswith("C")].copy()
+
+def remove_invalid_transactions(df: pd.DataFrame) -> pd.DataFrame:
+    return df[(df["Quantity"] > 0) & (df["UnitPrice"] > 0)].copy()
