@@ -1,38 +1,11 @@
-# from src.data_loader import load_data
-# from src.data_cleaning import clean_data, save_cleaned_data
+from src.data_loader import load_processed_data, get_data_quality_report
 
-# def main():
-#     df = load_data()
-#     cleaned_df = clean_data(df)
-#     save_cleaned_data(cleaned_df)
 
-# if __name__ == "__main__":
-#     main()
+def main():
+    df = load_processed_data()
 
-import pandas as pd
-from src.config import PROCESSED_DATA_PATH
+    get_data_quality_report(df)
 
-df = pd.read_csv(
-    PROCESSED_DATA_PATH,
-    dtype={"InvoiceNo": "string"}
-)
 
-print("\n========== CLEANED DATASET ==========")
-
-print(f"Shape: {df.shape}")
-
-print("\n========== DATA TYPES ==========")
-print(df.dtypes)
-
-print("\n========== MISSING VALUES ==========")
-print(df.isnull().sum())
-
-print("\n========== DUPLICATES ==========")
-print(f"Duplicate rows: {df.duplicated().sum()}")
-
-print("\n========== INVALID VALUES ==========")
-print(f"Non-positive Quantity: {(df['Quantity'] <= 0).sum()}")
-print(f"Non-positive UnitPrice: {(df['UnitPrice'] <= 0).sum()}")
-
-print("\n========== STATISTICAL SUMMARY ==========")
-print(df.describe())
+if __name__ == "__main__":
+    main()
