@@ -42,3 +42,11 @@ def plot_quantity_boxplot(df: pd.DataFrame) -> None:
     plt.tight_layout()
     plt.savefig(REPORTS_DIR / "quantity_boxplot.png", dpi=300)
     plt.close()
+
+def analyze_unit_price(df: pd.DataFrame) -> None:
+    unit_price = df["UnitPrice"]
+
+    print("\n************* UNIT PRICE ANALYSIS *************")
+    print(unit_price.describe())
+
+    print(f"\nSkewness: {unit_price.skew():.2f}")
