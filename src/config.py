@@ -8,3 +8,5 @@ PROCESSED_DATA_DIR = DATA_DIR / "processed"
 
 RAW_DATA_PATH = RAW_DATA_DIR / "Online Retail.xlsx"
 PROCESSED_DATA_PATH = PROCESSED_DATA_DIR / "online_retail_cleaned.csv"
+
+REPORTS_DIR = PROJECT_ROOT / "reports"

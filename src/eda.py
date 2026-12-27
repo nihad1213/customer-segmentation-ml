@@ -1,0 +1,30 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from src.config import REPORTS_DIR
+
+
+def analyze_quantity(df: pd.DataFrame) -> None:
+    quantity = df["Quantity"]
+
+    print("\n************* QUANTITY ANALYSIS *************")
+    print(quantity.describe())
+
+    print(f"\nSkewness: {quantity.skew():.2f}")
+
+
+def plot_quantity_distribution(df: pd.DataFrame) -> None:
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    plt.figure(figsize=(10, 5))
+
+    sns.histplot(data=df, x="Quantity", bins=50)
+
+    plt.title("Quantity Distribution")
+    plt.xlabel("Quantity")
+    plt.ylabel("Frequency")
+
+    plt.tight_layout()
+    plt.savefig(REPORTS_DIR / "quantity_distribution.png", dpi=300)
+    plt.close()
