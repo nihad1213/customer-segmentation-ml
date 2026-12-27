@@ -28,3 +28,17 @@ def plot_quantity_distribution(df: pd.DataFrame) -> None:
     plt.tight_layout()
     plt.savefig(REPORTS_DIR / "quantity_distribution.png", dpi=300)
     plt.close()
+
+def plot_quantity_boxplot(df: pd.DataFrame) -> None:
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    plt.figure(figsize=(10, 4))
+
+    sns.boxplot(data=df, x="Quantity")
+
+    plt.title("Quantity Boxplot")
+    plt.xlabel("Quantity")
+
+    plt.tight_layout()
+    plt.savefig(REPORTS_DIR / "quantity_boxplot.png", dpi=300)
+    plt.close()
