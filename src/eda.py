@@ -50,3 +50,32 @@ def analyze_unit_price(df: pd.DataFrame) -> None:
     print(unit_price.describe())
 
     print(f"\nSkewness: {unit_price.skew():.2f}")
+
+def plot_unit_price_distribution(df: pd.DataFrame) -> None:
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    plt.figure(figsize=(10, 5))
+
+    sns.histplot(data=df, x="UnitPrice", bins=50)
+
+    plt.title("UnitPrice Distribution")
+    plt.xlabel("UnitPrice")
+    plt.ylabel("Frequency")
+
+    plt.tight_layout()
+    plt.savefig(REPORTS_DIR / "unit_price_distribution.png", dpi=300)
+    plt.close()
+
+def plot_unit_price_boxplot(df: pd.DataFrame) -> None:
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    plt.figure(figsize=(10, 4))
+
+    sns.boxplot(data=df, x="UnitPrice")
+
+    plt.title("UnitPrice Boxplot")
+    plt.xlabel("UnitPrice")
+
+    plt.tight_layout()
+    plt.savefig(REPORTS_DIR / "unit_price_boxplot.png", dpi=300)
+    plt.close()
