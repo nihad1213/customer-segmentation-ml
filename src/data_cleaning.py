@@ -1,19 +1,6 @@
 import pandas as pd
 from src.config import PROCESSED_DATA_PATH
 
-
-def load_cleaned_data() -> pd.DataFrame:
-    if not PROCESSED_DATA_PATH.exists():
-        raise FileNotFoundError(f"Cleaned dataset not found: {PROCESSED_DATA_PATH}")
-
-    df = pd.read_csv(PROCESSED_DATA_PATH,dtype={"InvoiceNo": "string"})
-
-    df["InvoiceDate"] = pd.to_datetime(df["InvoiceDate"])
-    df["CustomerID"] = df["CustomerID"].astype("Int64")
-
-    return df
-
-
 def save_cleaned_data(df: pd.DataFrame) -> None:
     PROCESSED_DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
 
