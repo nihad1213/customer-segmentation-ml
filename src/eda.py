@@ -13,7 +13,6 @@ def analyze_quantity(df: pd.DataFrame) -> None:
 
     print(f"\nSkewness: {quantity.skew():.2f}")
 
-
 def plot_quantity_distribution(df: pd.DataFrame) -> None:
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -90,7 +89,6 @@ def analyze_customer_orders(df: pd.DataFrame) -> None:
     print(f"\nTotal customers: {customer_orders.count()}")
     print(f"Skewness: {customer_orders.skew():.2f}")
 
-
 def plot_customer_orders_distribution(df: pd.DataFrame) -> None:
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -137,7 +135,6 @@ def plot_customer_monetary_distribution(df: pd.DataFrame) -> None:
     plt.tight_layout()
     plt.savefig(REPORTS_DIR / "customer_monetary_distribution.png", dpi=300)
     plt.close()
-
 
 def plot_customer_monetary_boxplot(df: pd.DataFrame) -> None:
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
