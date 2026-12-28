@@ -154,3 +154,20 @@ def plot_customer_monetary_boxplot(df: pd.DataFrame) -> None:
     plt.tight_layout()
     plt.savefig(REPORTS_DIR / "customer_monetary_boxplot.png", dpi=300)
     plt.close()
+
+def analyze_customer_recency(df: pd.DataFrame) -> None:
+    reference_date = df["InvoiceDate"].max() + pd.Timedelta(days=1)
+
+    customer_recency = (
+        df.groupby("CustomerID")["InvoiceDate"]
+        .max()
+        .rsub(reference_date)
+        .dt.days
+    )
+
+    print("\n************* CUSTOMER RECENCY ANALYSIS *************")
+    print(customer_recency.describe())
+
+    print(f"\nReference date: {reference_date}")
+    print(f"Total customers: {customer_recency.count()}")
+    print(f"Skewness: {customer_recency.skew():.2f}")
