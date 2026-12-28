@@ -171,3 +171,44 @@ def analyze_customer_recency(df: pd.DataFrame) -> None:
     print(f"\nReference date: {reference_date}")
     print(f"Total customers: {customer_recency.count()}")
     print(f"Skewness: {customer_recency.skew():.2f}")
+
+def plot_customer_recency_distribution(df: pd.DataFrame) -> None:
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    reference_date = df["InvoiceDate"].max() + pd.Timedelta(days=1)
+
+    customer_recency = (
+        reference_date - df.groupby("CustomerID")["InvoiceDate"].max()
+    ).dt.days
+
+    plt.figure(figsize=(10, 5))
+
+    sns.histplot(x=customer_recency, bins=50)
+
+    plt.title("Customer Recency Distribution")
+    plt.xlabel("Recency (Days)")
+    plt.ylabel("Number of Customers")
+
+    plt.tight_layout()
+    plt.savefig(REPORTS_DIR / "customer_recency_distribution.png", dpi=300)
+    plt.close()
+
+def plot_customer_recency_boxplot(df: pd.DataFrame) -> None:
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    reference_date = df["InvoiceDate"].max() + pd.Timedelta(days=1)
+
+    customer_recency = (
+        reference_date - df.groupby("CustomerID")["InvoiceDate"].max()
+    ).dt.days
+
+    plt.figure(figsize=(10, 4))
+
+    sns.boxplot(x=customer_recency)
+
+    plt.title("Customer Recency Boxplot")
+    plt.xlabel("Recency (Days)")
+
+    plt.tight_layout()
+    plt.savefig(REPORTS_DIR / "customer_recency_boxplot.png", dpi=300)
+    plt.close()
