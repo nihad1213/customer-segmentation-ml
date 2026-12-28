@@ -111,3 +111,12 @@ def plot_customer_orders_distribution(df: pd.DataFrame) -> None:
         dpi=300
     )
     plt.close()
+
+def analyze_customer_monetary(df: pd.DataFrame) -> None:
+    customer_monetary = (df.groupby("CustomerID")["TotalPrice"].sum())
+
+    print("\n************* CUSTOMER MONETARY ANALYSIS *************")
+    print(customer_monetary.describe())
+
+    print(f"\nTotal customers: {customer_monetary.count()}")
+    print(f"Skewness: {customer_monetary.skew():.2f}")
