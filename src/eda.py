@@ -79,3 +79,13 @@ def plot_unit_price_boxplot(df: pd.DataFrame) -> None:
     plt.tight_layout()
     plt.savefig(REPORTS_DIR / "unit_price_boxplot.png", dpi=300)
     plt.close()
+
+
+def analyze_customer_orders(df: pd.DataFrame) -> None:
+    customer_orders = (df.groupby("CustomerID")["InvoiceNo"].nunique())
+
+    print("\n************* CUSTOMER ORDERS ANALYSIS *************")
+    print(customer_orders.describe())
+
+    print(f"\nTotal customers: {customer_orders.count()}")
+    print(f"Skewness: {customer_orders.skew():.2f}")
