@@ -120,3 +120,37 @@ def analyze_customer_monetary(df: pd.DataFrame) -> None:
 
     print(f"\nTotal customers: {customer_monetary.count()}")
     print(f"Skewness: {customer_monetary.skew():.2f}")
+
+def plot_customer_monetary_distribution(df: pd.DataFrame) -> None:
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    customer_monetary = df.groupby("CustomerID")["TotalPrice"].sum()
+
+    plt.figure(figsize=(10, 5))
+
+    sns.histplot(x=customer_monetary, bins=50)
+
+    plt.title("Customer Monetary Distribution")
+    plt.xlabel("Total Spending")
+    plt.ylabel("Number of Customers")
+
+    plt.tight_layout()
+    plt.savefig(REPORTS_DIR / "customer_monetary_distribution.png", dpi=300)
+    plt.close()
+
+
+def plot_customer_monetary_boxplot(df: pd.DataFrame) -> None:
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    customer_monetary = df.groupby("CustomerID")["TotalPrice"].sum()
+
+    plt.figure(figsize=(10, 4))
+
+    sns.boxplot(x=customer_monetary)
+
+    plt.title("Customer Monetary Boxplot")
+    plt.xlabel("Total Spending")
+
+    plt.tight_layout()
+    plt.savefig(REPORTS_DIR / "customer_monetary_boxplot.png", dpi=300)
+    plt.close()
