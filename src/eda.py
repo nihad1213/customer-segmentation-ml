@@ -89,3 +89,25 @@ def analyze_customer_orders(df: pd.DataFrame) -> None:
 
     print(f"\nTotal customers: {customer_orders.count()}")
     print(f"Skewness: {customer_orders.skew():.2f}")
+
+
+def plot_customer_orders_distribution(df: pd.DataFrame) -> None:
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    customer_orders = (df.groupby("CustomerID")["InvoiceNo"].nunique())
+
+    plt.figure(figsize=(10, 5))
+
+    sns.histplot(x=customer_orders,bins=50
+    )
+
+    plt.title("Customer Orders Distribution")
+    plt.xlabel("Number of Orders")
+    plt.ylabel("Number of Customers")
+
+    plt.tight_layout()
+    plt.savefig(
+        REPORTS_DIR / "customer_orders_distribution.png",
+        dpi=300
+    )
+    plt.close()
