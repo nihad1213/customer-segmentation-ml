@@ -1,10 +1,19 @@
-from src.data_loader import load_processed_data, get_data_quality_report
+from src.data_loader import load_data
+from src.data_cleaning import clean_data, save_cleaned_data
+from src.rfm import build_rfm, scale_rfm, save_rfm
 
 
 def main():
-    df = load_processed_data()
+    df = clean_data(load_data())
+    save_cleaned_data(df)
 
-    get_data_quality_report(df)
+    rfm = build_rfm(df)
+    scaled = scale_rfm(rfm)
+    save_rfm(rfm, scaled)
+
+    print(rfm.describe().round(2))
+    print("\nSkewness before:", rfm.skew().round(2).to_dict())
+    print("Skewness after:", scaled.skew().round(2).to_dict())
 
 
 if __name__ == "__main__":
