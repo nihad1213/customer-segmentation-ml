@@ -4,8 +4,11 @@ from src.rfm import build_rfm, scale_rfm, save_rfm
 from src.clustering import (
     evaluate_k, fit_kmeans, plot_k_selection, profile_clusters, save_segments
 )
+from src.dbscan import plot_k_distance, evaluate_dbscan, fit_dbscan
 
 N_CLUSTERS = 4
+DBSCAN_EPS = 0.5
+DBSCAN_MIN_SAMPLES = 10
 
 
 def main():
@@ -28,6 +31,13 @@ def main():
     save_segments(rfm, labels)
     print("\n", profile_clusters(rfm, labels).round(1))
 
+    plot_k_distance(scaled, DBSCAN_MIN_SAMPLES)
+    grid = evaluate_dbscan(scaled, [0.2, 0.3, 0.4, 0.5, 0.6, 0.8], [5, 10, 20])
+    print("\n", grid.round(2).to_string(index=False))
+
+    dbscan_labels = fit_dbscan(scaled, DBSCAN_EPS, DBSCAN_MIN_SAMPLES)
+    print("\n", profile_clusters(rfm, dbscan_labels).round(1))
+
 
 if __name__ == "__main__":
-    main() 
+    main()
